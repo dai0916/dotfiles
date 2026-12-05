@@ -1,7 +1,6 @@
 # 個人用の追加分（./bootstrap.sh personal）
 
 cask "discord"
-cask "linear"
 cask "commander-one"
 cask "mos"                 # マウスのスクロール
 cask "elgato-stream-deck"
