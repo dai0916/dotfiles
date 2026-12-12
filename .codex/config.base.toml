@@ -16,6 +16,11 @@ network_access = true
 # 会話から自動で記録を残す。会社のデータの扱いで問題なければ true にする
 memories = false
 
+[desktop]
+# Codex アプリの「外部エージェントの取り込み」。Claude Code の .claude/skills を .agents/skills へ機械置換（.claude → .Codex など）で
+# 写し、harness の作業ツリーを汚して日次点検を止めた（harness #25。2026-09 と 2026-11 の 2 回）。取り込まないので切っておく
+external-agent-import-sync-enabled = false
+
 [mcp_servers.playwright]
 command = "npx"
 args = ["@playwright/mcp@latest"]
