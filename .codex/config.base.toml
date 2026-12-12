@@ -1,6 +1,6 @@
 # Codex のグローバル設定のひな形。setup-agents.sh が ~/.codex/config.toml の無いときだけ書き出す（__HOME__ は $HOME に置き換える）。
 # 書き出したあとは Codex / ChatGPT.app / Orca が追記するので、このファイルとリンクはしない。
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 
 # 確認なしで進めたいなら approval_policy = "never" にする（会社のセキュリティ方針を確かめてから）
@@ -9,6 +9,7 @@ sandbox_mode = "workspace-write"
 
 [sandbox_workspace_write]
 # git worktree は本体の .git に書き込むので、リポジトリと Orca のワークツリーを置く場所を許可する
+# ~/work が別ボリュームへのシンボリックリンクなら、書き出したあと実体のパスに直す（サンドボックスは実体のパスで判定する）
 writable_roots = ["__HOME__/work", "__HOME__/orca"]
 network_access = true
 
