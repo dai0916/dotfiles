@@ -25,7 +25,7 @@ write_plist() { # label mode calendar-dict anchor|direct
   script_x=$(xml "$SCRIPT")
   log_x=$(xml "$HOME/Library/Logs/mac-maintenance/launchd.log")
   if [ "$via" = anchor ]; then
-    if [ -x "$ANCHOR_DIR/node" ] && [ -f "$ANCHOR_DIR/launch.js" ]; then
+    if [ -x "$ANCHOR_DIR/node" ] && [ -f "$ANCHOR_DIR/launch.js" ] && [ -r "$ANCHOR_DIR/launch.js" ]; then
       prefix="<string>$(xml "$ANCHOR_DIR/node")</string><string>$(xml "$ANCHOR_DIR/launch.js")</string>"
     else
       echo "起動役が無いので /bin/bash から起動する: ${label}（外付けディスクに触るには bash の許可が要る）" >&2
