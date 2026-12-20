@@ -133,6 +133,7 @@ Orca で issue ごとにワークツリーを開き、Claude Code と Codex を�
 - 消してよいか迷うもの（ワークツリーの残り・古い node_modules・大きな成果物など）はここでは消さない。mgpj の `disk-check` スキル（Orca のオートメーション、毎月 1 回と上の起動時）が調べ、確認ボードでユーザーの承認を取ってから消す
 - ログ：`~/Library/Logs/mac-maintenance/maintenance.log`
 - スリープ中で時刻を過ぎた分は、起きたときに launchd が 1 回だけ実行する
+- monthly は、`~/.local/libexec/tcc-anchor` に起動役（node と `launch.js`）があればそれを通して起動する。pnpm のストアなどが外付けディスクにあるとき、`/bin/bash` にフルディスクアクセスを出さずに済むようにするため。起動役が無ければ `/bin/bash` から起動する。check は保護された場所に触らないので `/bin/bash` のまま
 
 ## Karabiner-Elements
 
